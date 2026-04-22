@@ -1,30 +1,70 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:gpdi_sibulele/main.dart';
+import 'package:gpdi_sibulele/app.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('home page renders primary sections', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const GpdiSibuleleApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Beranda'), findsOneWidget);
+    expect(find.text('Shalom, Jemaat'), findsOneWidget);
+    expect(find.text('Jadwal Ibadah'), findsOneWidget);
+    expect(find.text('Hubungi Kami'), findsOneWidget);
+    expect(find.text('Kirim Pesan Doa'), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('menu button opens public drawer', (WidgetTester tester) async {
+    await tester.pumpWidget(const GpdiSibuleleApp());
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.menu_rounded));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Syalom'), findsOneWidget);
+    expect(find.text('Jadwal Ibadah'), findsWidgets);
+    expect(find.text('Profil Gereja'), findsWidgets);
+    expect(find.text('Login'), findsOneWidget);
+  });
+
+  testWidgets('drawer navigates to jadwal ibadah page', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const GpdiSibuleleApp());
+
+    await tester.tap(find.byIcon(Icons.menu_rounded).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Jadwal Ibadah').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ibadah Raya'), findsOneWidget);
+    expect(find.text('Event Gereja'), findsOneWidget);
+    expect(find.text('Natal Gereja'), findsOneWidget);
+  });
+
+  testWidgets('drawer navigates to profile, ministry, and gallery pages', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const GpdiSibuleleApp());
+
+    await tester.tap(find.byIcon(Icons.menu_rounded).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Profil Gereja').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Visi & Misi'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.menu_rounded).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pelayanan').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Temukan Panggilan Anda'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.menu_rounded).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Galeri').last);
+    await tester.pumpAndSettle();
+    expect(find.text('KATEGORI EKSPLORASI'), findsOneWidget);
+    expect(find.text('Berbagi Kasih'), findsOneWidget);
   });
 }
