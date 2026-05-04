@@ -1,11 +1,11 @@
 {
-    "name": "gpdi_sibulele",
-    "short_name": "gpdi_sibulele",
+    "name": "gpdi_mobile",
+    "short_name": "gpdi_mobile",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Aplikasi Mobile Jemaat GPdI Sibulele",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

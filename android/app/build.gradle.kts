@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "org.delcom.gpdi_sibulele"
+    namespace = "com.example.gpdi_mobile"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,13 +21,20 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "org.delcom.gpdi_sibulele"
+        applicationId = "com.example.gpdi_mobile"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        ndk {
+            // Keep debug builds aligned with the connected Android device ABI.
+            // This avoids AGP trying to strip Flutter engine binaries for ABIs
+            // that are not present in the current build output.
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildTypes {
